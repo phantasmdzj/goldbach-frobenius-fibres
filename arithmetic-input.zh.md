@@ -1,6 +1,6 @@
 # 算术信息究竟从哪里进入
 
-[研究首页](README.md) · [前篇的固定和矩阵](cohomology.zh.md) · [局部秩与高度的估计](height.zh.md) · [局部边缘分布的限制](marginals.zh.md)
+[研究首页](README.md) · [前篇的固定和矩阵](cohomology.zh.md) · [局部秩与高度的估计](height.zh.md) · [局部边缘分布的限制](marginals.zh.md) · [合作研究的次数观测](degree-observations.zh.md)
 
 ## 答案
 
