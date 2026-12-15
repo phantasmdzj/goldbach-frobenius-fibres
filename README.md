@@ -8,6 +8,7 @@
 
 | 读者想先看什么 | 笔记与位置 |
 | --- | --- |
+| 新的谱高度不等式能读到什么 | [原稿与局部读数](spectral.zh.md)、[联合编码](joint-frequencies.zh.md)、[频率代价](frequency-cost.zh.md)与[零点和](spectral-gap.zh.md) |
 | 合作研究的主文 | [从 Liouville 符号到素数对的筛选误差](degree-observations.zh.md)，第 1 节给出误差，第 3、4 节讨论代数与四项关系 |
 | 哪些观测可以识别最低次数 | [辨识门槛与替代模型](degree-switch.zh.md)，第 4 节区分单端替换数量与双端通过数量 |
 | 怎样使连续的高次层出现 | [固定和矩形的独立推导](degree-grid.zh.md)及[控制剩余次数的筛引理](grid-sieve.zh.md) |
@@ -22,6 +23,19 @@
 | 直接数平方根为什么会误判 | [整数二次方程的可解性](quadrics.zh.md)，先看式 (1)–(2)，再看第 4、5 节的重数与极点 |
 | 为什么一小批二次特征就够用 | [整数导数的平方类与覆盖定理](derivative.zh.md)，第 2、3 节给出纤维和平均误差 |
 | 算术张量几何与极点比较怎样配合 | [张量行列式与扩域和](poles.zh.md)，式 (2) 的行列式等号和式 (7) 的频率界 |
+
+## 新稿　把带符号的反射项放进谱高度公式
+
+对偶数 $N$，记 $L=\log N$，取每个满足 $N/L^6<\ell\le N/2-3$ 的素数 $\ell$。令 $v_\ell(a)$ 为小于 $N$ 的奇素数落在模 $\ell$ 的类 $a$ 中的比例减去 $1/\ell$。我们要控制的量为
+
+```math
+ \mathcal A_N=-\sum_\ell(\log\ell)\sum_{a\bmod\ell}
+                    v_\ell(a)v_\ell(N-a).
+```
+
+[原文核对](spectral.zh.md)解释一阶提升怎样记录素因子重数，以及矩阵比较为何遗漏零对角元。[联合构造](joint-frequencies.zh.md)用同一组频率、两条坐标线和整数阶数，精确地把 $\mathcal A_N$ 写成所有有限处贡献之和乘一个已知正因子。固定和 $N$ 由标记中的反射 $a\mapsto N-a$ 引入。
+
+[代价估计](frequency-cost.zh.md)表明，为单独分离这些素数而选择的窄频段使直接上界达到 $(\log N)^{3/2}$ 量级，尚达不到所需的常数尺度。[零点和与进位函数](spectral-gap.zh.md)给出两项必须同时控制的误差。这里引用的是 OpenAI [12 月 14 日预印本](https://github.com/openai/math/pull/9)中的谱高度不等式，适用范围与形式化状态见[核对稿](spectral.zh.md)。
 
 ## 合作研究　次数观测与临界筛选
 
