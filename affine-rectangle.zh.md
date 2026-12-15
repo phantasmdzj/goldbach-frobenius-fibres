@@ -2,6 +2,8 @@
 
 [研究首页](README.md) · [同一个完全乘性函数的反例](moving-signs.zh.md) · [拼接证明](moving-construction.zh.md)
 
+后续推导见[投影判据](projection-rule.zh.md)、[多素数上的逐点界](affine-boxes.zh.md)、[一般有界权的均方转移](mean-boxes.zh.md)与[反射中心的额外条件](reflection-test.zh.md)。
+
 我们想要一种能跨问题使用的推论。例如，能否先在同一个权函数上测一个四点量，再把估计用于 $n+h$、$N-n$ 和 $2n+b,3n+c$ 等配置，其中参数可随尺度移动？
 
 这里给出一个具体的适用范围。它包括符号权、一般有界实权和小的平均扰动。主要限制在于权要能用两个素数处的少量局部标签表示。尚未证明素数权或 Liouville 函数满足这一假设。

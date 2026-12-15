@@ -8,6 +8,7 @@
 
 | 读者想先看什么 | 笔记与位置 |
 | --- | --- |
+| 怎样用几个坐标控制整张表 | [张量乘法与投影判据](projection-rule.zh.md)、[逐点七点界](affine-boxes.zh.md)、[均方转移](mean-boxes.zh.md)及[重合的反射](reflection-test.zh.md) |
 | 固定统计与移动平移能相差多远 | [公共中心与任意比特序列](common-centres.zh.md)、[完全乘性符号](moving-signs.zh.md)及[拼接证明](moving-construction.zh.md) |
 | 哪个小配置能检验整族移动相关 | [两素数标签模型的四点判据](affine-rectangle.zh.md)，第 3 节给出定量转移，第 5 节比较两个例子 |
 | 新的谱高度不等式能读到什么 | [原稿与局部读数](spectral.zh.md)、[联合编码](joint-frequencies.zh.md)、[频率代价](frequency-cost.zh.md)与[零点和](spectral-gap.zh.md) |
@@ -25,6 +26,25 @@
 | 直接数平方根为什么会误判 | [整数二次方程的可解性](quadrics.zh.md)，先看式 (1)–(2)，再看第 4、5 节的重数与极点 |
 | 为什么一小批二次特征就够用 | [整数导数的平方类与覆盖定理](derivative.zh.md)，第 2、3 节给出纤维和平均误差 |
 | 算术张量几何与极点比较怎样配合 | [张量行列式与扩域和](poles.zh.md)，式 (2) 的行列式等号和式 (7) 的频率界 |
+
+## 从四点检验到多点平移
+
+把每个仿射式 $a n+b$ 写成一行，按不同素数记录 $b/a$ 的剩余类，假设斜率可逆。**若选定的两列能把某一行单独挑出来，便可以用这两列方向的四点检验控制整个相关。** 这是[投影判据](projection-rule.zh.md)在两个坐标上的形式。该篇也给出逆向构造，说明仅凭哪些检验能作统一保证。
+
+* [整数上的逐点转移](affine-boxes.zh.md)需要选中坐标上的乘性标签表示。所有坐标对的四点检验都小时，任意至多七个互异归一化位置的相关都小。三个素数处的八点立方体给出了精确的门槛。
+* [任意有界权的均方转移](mean-boxes.zh.md)把条件换成四点相关对步长的均方，控制同一重合模式下例外位置的比例。
+* [重合的反射](reflection-test.zh.md)给出固定和中心特殊时的额外检验。即使全部奇异值相同，特殊中心的反射相关仍可在 $[-1,1]$ 内任意指定极限。
+
+[选列工具](checks/affine_transfer.py)使用 Python 3.10 或更高版本。下面分别检查七个位置、补回第八个位置、两行完全重合的反射。程序只判断坐标关系，权函数条件和检验值仍需独立估计。
+
+```sh
+python checks/affine_transfer.py --primes 5 7 11 --shifts 0 77 55 35 132 112 90
+python checks/affine_transfer.py --primes 5 7 11 --shifts 0 77 55 35 132 112 90 167
+python checks/affine_transfer.py --primes 5 7 11 --form 1 0 --form -1 385
+python checks/box_checks.py
+```
+
+[有限核验](checks/box_checks.py)枚举二至四列的所有非空二进制行集，并检查若干盒平均、反射和差分恒等式。一般性与渐近结论的依据是文中的证明。
 
 ## 移动平移、反射与多点配置
 
