@@ -1,6 +1,6 @@
 # 从约化零次上同调到固定和矩阵的核
 
-[研究首页](README.md) · [此前的单行迹与行间相关](omega.zh.md) · [二次同余的分组方法](persistence.zh.md)
+[研究首页](README.md) · [此前的单行迹与行间相关](omega.zh.md) · [二次同余的分组方法](persistence.zh.md) · [后篇的算术输入](arithmetic-input.zh.md)
 
 ## 主要结论
 
