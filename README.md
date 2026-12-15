@@ -2,17 +2,31 @@
 
 **研究问题**　如何从一族整数二次方程的解，估计有多少个不同的加数对 $(x,y)$ 满足 $x+y=N$？同一对加数可能产生许多组平方根。直接数解会系统性地高估有多个不同素因子的整数。
 
-这是一组中文研究手稿。已推导出短参数覆盖、投影近似式与平均秩差的上界。**对每个大偶数的投影秩下界仍待证，本文没有证明二元 Goldbach 猜想。** 证明尚未形式化，未做论文优先权鉴定。
+这是一组中文研究手稿，包含两种投影公式、短参数覆盖、筛估计和极点比较。**对每个充分大的偶数，所需的投影下界仍待证。本文没有证明二元 Goldbach 猜想。** 证明尚未形式化，未做论文优先权鉴定。
 
 ## 从这里读起
 
 | 读者想先看什么 | 笔记与位置 |
 | --- | --- |
-| 最接近 Goldbach 的一步 | [整数二次方程的可解性](quadrics.zh.md)，先看式 (1)–(2)，再看第 4、5 节的重数与极点 |
+| 最新的确定性构造和 RH 类比 | [固定和投影的逐组估计与持续亏损](persistence.zh.md)，先读开头的结论，再看第 4–6 节的极点和有限阶迹 |
+| 粗筛后各组还剩多少候选 | [每组的候选数与素数对上界](sieve.zh.md)，包括两侧容斥和 Selberg 上界筛的推导 |
+| 直接数平方根为什么会误判 | [整数二次方程的可解性](quadrics.zh.md)，先看式 (1)–(2)，再看第 4、5 节的重数与极点 |
 | 为什么一小批二次特征就够用 | [整数导数的平方类与覆盖定理](derivative.zh.md)，第 2、3 节给出纤维和平均误差 |
 | 算术张量几何与极点比较怎样配合 | [张量行列式与扩域和](poles.zh.md)，式 (2) 的行列式等号和式 (7) 的频率界 |
 
-## 一页看懂投影公式
+## 最新推导　固定一批二次特征
+
+令 $L=\log(2N)$。先粗筛掉含不超过 $Z=\exp(O((\log L)^2))$ 的素因子的加数，至多损失 $2Z$ 个有序素数对。再按两端的二次特征把候选对分到 $K^2$ 组，其中 $K=2^k$、$\lceil4\log_2 L\rceil\le k\le\lceil5\log_2 L\rceil$。每组只需在每端检验至多 $k$ 条二次同余，标签至多 $4L^4$。
+
+对每一组，记 $R$ 为候选数，$B$ 为满足这组同余的不同加数对数，$P$ 为候选中的素数对数。[逐组推导](persistence.zh.md)给出
+
+```math
+ 0\le B-P\ll\frac{N}{K^2 L^3}.
+```
+
+同一篇的第 4、5 节把 $B$ 写成算子 $A$ 在特征值 1 上的重数。只用前 $O(\sqrt{\log\log N})$ 阶迹就能以同样的绝对精度逼近 $P$。第 6 节对照 RH 手稿，说明反例如何导致持续亏损，以及为什么仍需要一个独立的算术下界。**目前能证明 $R$ 足够大，仍不能推出 $B$ 足够大。**
+
+## 早期推导　独立标签的平均公式
 
 令 $r_{\mathbb P}(N)$ 计有序素数对。取 $L=\log(2N)$、$k=\lceil3\log_2 L\rceil$、$K=2^k$、$Y=\lceil L^{48}\rceil$。从 $1,\ldots,Y$ 独立均匀选取两列标签 $\mathbf D,\mathbf E$，每列 $k$ 个。
 
@@ -46,4 +60,4 @@ r_{\mathbb P}(N)=K^2\,\mathbb E_{\mathbf D,\mathbf E} B_N
 
 ## 文献与适用范围
 
-[Lichtman 的有限域论文](https://hexagonmath.org/pdf/2612.01398v1)中，短除数的极点比较和长除数的固定导数分属两个论证。[算术张量几何手稿第 2 节](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L432-L518)提供了比较同一子式的整除性与实数大小的思路。上述三篇主笔记使用局部有限域和整数矩阵，不以 RH 或 ERH 为前提。
+[Lichtman 的有限域论文](https://hexagonmath.org/pdf/2612.01398v1)中，短除数的极点比较和长除数的固定导数分属两个论证。[算术张量几何手稿第 2 节](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L432-L518)提供了比较同一子式的整除性与实数大小的思路。[Dedekind ζ 函数 ERH 手稿](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L291-L349)中有关持续盈余与消失阶的论述启发了逐组估计。这些笔记均不以 RH 或 ERH 为前提。
