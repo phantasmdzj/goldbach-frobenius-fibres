@@ -1,6 +1,6 @@
 # 二次特征的迹究竟看到了什么
 
-[研究首页](README.md) · [投影算子与逐组估计](persistence.zh.md) · [筛权的推导](sieve.zh.md)
+[研究首页](README.md) · [投影算子与逐组估计](persistence.zh.md) · [筛权的推导](sieve.zh.md) · [后篇的约化零次上同调与跨行矩阵](cohomology.zh.md)
 
 ## 结果与限制
 
