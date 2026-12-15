@@ -1,6 +1,6 @@
 # 固定和投影的逐组估计与持续亏损
 
-[研究首页](README.md) · [前篇的独立标签平均](quadrics.zh.md) · [筛估计的证明](sieve.zh.md)
+[研究首页](README.md) · [前篇的独立标签平均](quadrics.zh.md) · [筛估计的证明](sieve.zh.md) · [后篇的单个迹与行间相关](omega.zh.md)
 
 ## 结果
 
